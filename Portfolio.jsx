@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Mail, Github, Linkedin, ExternalLink, ArrowUpRight, Cpu, Code2, Database, Wrench, Moon, Sun } from "lucide-react";
+import { Mail, Github, Linkedin, ExternalLink, ArrowUpRight, Cpu, Code2, Database, Wrench, Moon, Sun, ChevronDown } from "lucide-react";
 
 const LIGHT_COLORS = {
   bg: "#F5F6F8",
@@ -31,24 +31,46 @@ const EXPERIENCE = [
     org: "Simplify Indonesia",
     dates: "Dec 2025 — Present",
     note: "Building a full-stack AI test-automation platform.",
+    highlights: [
+      "Built and maintained a full-stack platform that generates test scripts from test-case evidence and source-code scanning.",
+      "Supported System Test, UAT, Unit Test, Sanity Test, Smoke Test, and Integration Test across Playwright, Selenium, and Katalon.",
+      "Improved generated-script reliability and added automatic feedback that updates test results and statuses after execution.",
+      "Built Python data-cleaning and preprocessing pipelines for Qdrant to improve retrieval relevance.",
+      "Prototyped code-aware RAG using AST and Tree-sitter chunking, evaluated outputs with RAGAS, and structured agent outputs for PDF and Word delivery.",
+    ],
   },
   {
     role: "Data Scientist & ML Engineer",
     org: "Tabel Data Informatika",
     dates: "Jul 2023 — Nov 2025",
     note: "LLM fine-tuning, RAG chatbots, fraud detection.",
+    highlights: [
+      "Fine-tuned large language models for domain-specific datasets and delivered client training on LLM usage and customization.",
+      "Developed and deployed generative chatbots using open-source LLMs, LangChain, and vector databases.",
+      "Designed fraud detection models, customer segmentation algorithms, and recommendation systems.",
+      "Managed ETL workloads exceeding 130 million records and improved processing efficiency through feature engineering and parallelization.",
+    ],
   },
   {
     role: "Data Scientist Intern",
     org: "Tabel Data Informatika",
     dates: "Jan 2023 — Jul 2023",
     note: "Data pipelines and fraud-detection modeling.",
+    highlights: [
+      "Collected, extracted, and migrated data from multiple databases using Airbyte and SQL.",
+      "Built predictive models that improved fraud detection rates.",
+      "Created Metabase visualizations and reports to support data-driven decisions.",
+    ],
   },
   {
     role: "Data Scientist Intern",
     org: "ID/X Partners",
     dates: "Oct 2022",
     note: "Credit-risk prediction models.",
+    highlights: [
+      "Developed machine-learning models for credit-risk prediction and optimized accuracy through hyperparameter tuning.",
+      "Analyzed structured and unstructured data to improve predictive performance.",
+    ],
   },
 ];
 
@@ -254,6 +276,17 @@ export default function Portfolio() {
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
         @keyframes vecPulse { 0%, 100% { opacity: 0.25; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.15); } }
+        summary::-webkit-details-marker { display: none; }
+        .experience-details[open] .experience-chevron { transform: rotate(180deg); }
+        .experience-summary:hover { color: ${COLORS.indigo}; }
+        @media (max-width: 640px) {
+          .nav-secondary { display: none; }
+          .nav-shell { padding: 12px 16px !important; }
+          .nav-actions { gap: 12px !important; }
+        }
+        @media (max-width: 380px) {
+          .nav-identity-name { display: none; }
+        }
         * { box-sizing: border-box; }
         body { margin: 0; }
         html { scroll-behavior: smooth; }
@@ -264,15 +297,15 @@ export default function Portfolio() {
 
       {/* NAV */}
       <div style={{ position: "sticky", top: 0, zIndex: 40, background: `${COLORS.bg}E6`, backdropFilter: "blur(6px)", borderBottom: `1px solid ${COLORS.line}` }}>
-        <div style={{ maxWidth: 760, margin: "0 auto", padding: "14px 24px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div className="nav-shell" style={{ maxWidth: 760, margin: "0 auto", padding: "14px 24px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 9, fontFamily: "'IBM Plex Mono', monospace", fontSize: 13, fontWeight: 500 }}>
             <img src="/profile.png" alt="Diego Prayudha" style={{ width: 26, height: 26, borderRadius: "50%", objectFit: "cover", border: `1px solid ${COLORS.line}` }} />
-            <span>Diego Prayudha</span>
+            <span className="nav-identity-name">Diego Prayudha</span>
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 13, color: COLORS.sub }}>
-            <a href="#experience" style={{ textDecoration: "none" }}>Experience</a>
-            <a href="#writing" style={{ textDecoration: "none" }}>Writing</a>
-            <a href="#models" style={{ textDecoration: "none" }}>Models</a>
+          <div className="nav-actions" style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 13, color: COLORS.sub }}>
+            <a className="nav-secondary" href="#experience" style={{ textDecoration: "none" }}>Experience</a>
+            <a className="nav-secondary" href="#writing" style={{ textDecoration: "none" }}>Writing</a>
+            <a className="nav-secondary" href="#models" style={{ textDecoration: "none" }}>Models</a>
             <a href="#contact" style={{ textDecoration: "none" }}>Contact</a>
             <button
               type="button"
@@ -374,13 +407,25 @@ export default function Portfolio() {
                   border: `2px solid ${COLORS.indigo}`,
                 }}
               />
-              <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8, marginBottom: 4 }}>
-                <p style={{ margin: 0, fontWeight: 600, fontSize: 15 }}>
-                  {e.role} <span style={{ color: COLORS.sub, fontWeight: 400 }}>· {e.org}</span>
-                </p>
-                <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 12, color: COLORS.sub }}>{e.dates}</span>
-              </div>
-              <p style={{ margin: 0, fontSize: 14, color: COLORS.sub }}>{e.note}</p>
+              <details className="experience-details">
+                <summary className="experience-summary" style={{ listStyle: "none", cursor: "pointer" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 8, marginBottom: 4 }}>
+                    <p style={{ margin: 0, fontWeight: 600, fontSize: 15 }}>
+                      {e.role} <span style={{ color: COLORS.sub, fontWeight: 400 }}>· {e.org}</span>
+                    </p>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                      <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 12, color: COLORS.sub }}>{e.dates}</span>
+                      <ChevronDown className="experience-chevron" size={15} style={{ color: COLORS.indigo, transition: "transform 0.2s ease" }} />
+                    </div>
+                  </div>
+                  <p style={{ margin: 0, fontSize: 14, color: COLORS.sub }}>{e.note}</p>
+                </summary>
+                <ul style={{ margin: "16px 0 0", paddingLeft: 18, color: COLORS.sub, fontSize: 13.5, lineHeight: 1.65 }}>
+                  {e.highlights.map((highlight) => (
+                    <li key={highlight} style={{ marginBottom: 7, paddingLeft: 3 }}>{highlight}</li>
+                  ))}
+                </ul>
+              </details>
             </div>
           ))}
         </div>
